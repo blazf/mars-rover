@@ -27,7 +27,8 @@ Status: ✅ have · 📦 ordered · ⏳ later phase
 |---|---|---|---|
 | Raspberry Pi Pico (RP2040, headers soldered) | 1 | Brains for Phase 1. | ✅ |
 | SunFounder Thales kit | 1 | Breadboard, jumper wires, resistors (battery voltage divider), potentiometer (manual motor test), buzzer (horn), WS2812 strip (lights), I2C LCD1602 (status display), 9g servo (Phase 3 prototyping). | ✅ |
-| Raspberry Pi Pico 2 W | 1 | Drop-in wireless replacement for Phase 2. | ⏳ |
+| Raspberry Pi Pico 2 W (with headers) | 1 | Drop-in wireless replacement for Phase 2 (Bluetooth LE to the iPhone). | ✅ |
+| Pico screw-terminal expansion board (73 × 55 mm, JESSINIE) | 1 | Pico plugs in, every pin gets a screw terminal, so wires can't shake loose on the rover. Goes on a 3D-printed mount. | 📦 |
 
 ![Thales kit packing list](images/2026-10-17-thales-kit-parts.jpg)
 
