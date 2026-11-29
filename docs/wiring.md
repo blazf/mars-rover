@@ -91,7 +91,22 @@ The right side is wired crossed because its motors are mirrored. Check: the test
 
 **The ground wire is essential.** Without a shared ground the driver can't read the Pico's signals.
 
-In Phase 1 the Pico is powered by the USB cable from the Mac — do **not** connect battery power to the Pico.
+The **Pico 2 W** has the same pinout as the Pico, so it uses exactly the same wires and pins. Its LED sits on the wireless chip: the firmware blinks it while waiting for Bluetooth and keeps it solid once the Mac is connected.
+
+## Powering the Pico from the battery (Phase 2)
+
+On the USB cable the Mac powers the Pico. To drive without the cable, the 5 V buck converter (MP1584EN board, see the [BOM](bom.md)) powers it from the battery. It has four solder pads, no wires: IN− and IN+ on one side, OUT− and OUT+ on the other.
+
+| From | To |
+|---|---|
+| Buck IN+ | battery + **after the fuse** (driver POWER + screw) |
+| Buck IN− | battery − (driver POWER − screw) |
+| Buck OUT+ (5 V) | Pico **VSYS**, physical pin **39** |
+| Buck OUT− | Pico **GND**, physical pin **38** |
+
+- **Never** connect the battery straight to the Pico; VSYS takes at most 5.5 V.
+- Check the buck converter's output with a multimeter (about 5 V) **before** connecting it to the Pico.
+- Plugging the USB cable in while the buck converter powers the Pico is OK for short updates; the Pico has a diode between USB and VSYS. For a cleaner setup, add a Schottky diode (1N5817, stripe towards the Pico) in the OUT+ wire.
 
 ## Test inputs from the Thales kit
 
@@ -117,6 +132,7 @@ Battery − ────────────────────┴─�
 
 | Pico pin | Use | Phase |
 |---|---|---|
+| VSYS (pin 39), GND (pin 38) | 5 V from the buck converter | 2 |
 | GP2, GP3 | Left motors PWM, DIR | 1 |
 | GP6, GP7 | Right motors PWM, DIR | 1 |
 | GP27 / ADC1 | Potentiometer test | 1 |

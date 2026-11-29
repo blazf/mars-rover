@@ -19,7 +19,7 @@ Status: ✅ have · 📦 ordered · ⏳ later phase
 | [Pololu #2813](https://www.pololu.com/product/2813) Big Pushbutton Power Switch, HP (16 A) | 1 | Main power switch: push on, push off, reverse-battery protection, and the Pico can switch it off on low battery. Backordered — fallback is a BEP 20 A @ 12 V DC rocker. | 📦 |
 | 16 AWG silicone wire, red and black | ~1 m each | Battery → fuse → switch → driver → motors. | ✅ |
 | LiPo voltage checker / alarm (BX100 type, 1–8S) | 2 | Plugs into the balance lead and beeps when a cell drops below the set voltage (set to **3.5 V**). | ✅ |
-| 5 V 3 A buck converter / UBEC | 1 | Powers the Pico from the battery in Phase 2. | ✅ |
+| 5 V buck converter, MP1584EN, 5–30 V in, 1.8 A out (MTDELE, pack of 6) | 1 (+5 spares) | Powers the Pico from the battery in Phase 2: IN± to the battery after the fuse, OUT+ → VSYS (pin 39), OUT− → GND (pin 38). No reverse-polarity protection, so check IN+ / IN− twice. Not for servos. | 📦 |
 
 ## Electronics
 

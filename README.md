@@ -9,7 +9,7 @@ A parent-and-kid project: a six-wheeled Mars-style rover built on a DAGU Wild Th
 | Phase | Goal | Status |
 |---|---|---|
 | **1. Drive** | Pico drives both sides of the rover; Xbox controller → iPhone → Mac → Pico (USB) | 🚗 Drives from the Mac |
-| **2. Wireless** | Swap in a wireless Pico (Pico 2 W) so the iPhone talks to the rover directly; Pico powered from the battery | ⏳ Planned |
+| **2. Wireless** | Swap in a wireless Pico (Pico 2 W) so the iPhone talks to the rover directly; Pico powered from the battery | 📶 Mac drives it over Bluetooth |
 | **3. Payload** | Add things on top (e.g. a robotic arm) controlled by the Pico and the Xbox controller | ⏳ Planned |
 
 ## What's here
@@ -36,13 +36,16 @@ A parent-and-kid project: a six-wheeled Mars-style rover built on a DAGU Wild Th
 ## Driving
 
 1. **Pair the Xbox controller with the Mac** (System Settings → Bluetooth; hold the controller's pair button until the Xbox logo flashes fast), or plug it in with a USB-C cable.
-2. Plug the Pico into the Mac, then plug in the battery.
+2. Plug in the battery. The Pico's LED blinks while it waits for Bluetooth.
 3. Run:
 
 ```bash
 pip install -r mac/requirements.txt
-python mac/drive.py
+python mac/drive.py          # over Bluetooth, finds the rover named "Rover"
+python mac/drive.py --usb    # over the USB cable
 ```
+
+The first time, macOS asks for Bluetooth access for the app running the script (Terminal, or Claude): allow it in System Settings → Privacy & Security → Bluetooth. When connected, the Pico's LED stays on.
 
 | Control | Does |
 |---|---|
@@ -51,9 +54,9 @@ python mac/drive.py
 | Hold **RB** | Turbo |
 | Hold **B** | Stop |
 
-Speed is capped at **20 %** for testing on the cable. Raise it with `--max`, e.g. `python mac/drive.py --max 50` (normal 50 %, turbo 100 % with `--max 100`).
+Speed is capped at **20 %** for testing. Raise it with `--max`, e.g. `python mac/drive.py --max 50` (normal 50 %, turbo 100 % with `--max 100`).
 
-Ctrl-C quits. If the script stops or the cable comes out, the Pico stops the motors within 0.3 s.
+Ctrl-C quits. If the script stops, the cable comes out or Bluetooth drops, the Pico stops the motors within 0.3 s.
 
 ### Updating the Pico
 
