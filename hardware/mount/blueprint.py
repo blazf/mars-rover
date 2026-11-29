@@ -34,6 +34,11 @@ class Sheet:
         tag = "polygon" if close else "polyline"
         self.el.append(f'<{tag} points="{p}" stroke-width="{w}" fill="{fill}"/>')
 
+    def polylines(self, lines, w=MEDIUM):
+        """Many open polylines in one SVG path (projected model edges)."""
+        d = " ".join("M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in pts) for pts in lines if len(pts) > 1)
+        self.el.append(f'<path d="{d}" stroke-width="{w}"/>')
+
     def rect(self, x, y, w, h, sw=MEDIUM):
         self.poly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], sw)
 

@@ -1,6 +1,6 @@
 # Bill of materials
 
-Status: ✅ have · 📦 ordered · ⏳ later phase
+Status: ✅ have · 📦 ordered · 🛒 to buy · ⏳ later phase
 
 ## Chassis and drive
 
@@ -28,9 +28,24 @@ Status: ✅ have · 📦 ordered · ⏳ later phase
 | Raspberry Pi Pico (RP2040, headers soldered) | 1 | Brains for Phase 1. | ✅ |
 | SunFounder Thales kit | 1 | Breadboard, jumper wires, resistors (battery voltage divider), potentiometer (manual motor test), buzzer (horn), WS2812 strip (lights), I2C LCD1602 (status display), 9g servo (Phase 3 prototyping). | ✅ |
 | Raspberry Pi Pico 2 W (with headers) | 1 | Drop-in wireless replacement for Phase 2 (Bluetooth LE to the iPhone). | ✅ |
-| Pico screw-terminal expansion board (73 × 55 mm, JESSINIE) | 1 | Pico plugs in, every pin gets a screw terminal, so wires can't shake loose on the rover. Goes on a 3D-printed mount. | 📦 |
+| Pico screw-terminal expansion board (73 × 55 mm, JESSINIE) | 1 | Pico plugs in, every pin gets a screw terminal, so wires can't shake loose on the rover. Goes on a 3D-printed mount. | ✅ |
 
 ![Thales kit packing list](images/2026-10-17-thales-kit-parts.jpg)
+
+## Electronics box (3D-printed truck)
+
+The truck in [`hardware/mount/`](../hardware/mount/README.md) holds the motor driver and the Pico board. All screws are **M3**, socket head (hex key 2.5 mm), stainless steel or black steel. The board screws cut their own thread into the printed posts (no inserts needed).
+
+| Part | Qty | Why | Status |
+|---|---|---|---|
+| Red and black PLA (or PETG) filament | ~120 g of each | Printed parts, see the [print list](../hardware/mount/README.md#parts-to-print). | ✅ |
+| M3 × 8 mm socket head screw | 8 | MDD20A (4) and Pico board (4) onto the printed posts. | 🛒 |
+| M3 × 10 mm socket head screw | 4 | Truck floor → chassis deck, through the deck's 4 mm holes. | 🛒 |
+| M3 nyloc nut (self-locking) | 4 | Under the deck for the 4 deck screws; nyloc so bumps can't loosen them. | 🛒 |
+| M3 × 12 mm socket head screw | 4 | Cab → body corner posts. | 🛒 |
+| M3 washer | 4 | Under the deck nuts. | 🛒 |
+
+Easiest: one **M3 socket head screw assortment** (M3 × 6 … 20 mm with nuts and washers, about $10–15) covers all of these with spares, and the 2.5 mm hex key usually comes with it.
 
 ## Later phases
 
