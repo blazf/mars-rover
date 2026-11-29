@@ -77,7 +77,13 @@ class Sheet:
             self.arrow(x2, y, -1, 0)
             self.line(x1 - 4, y, x1, y, THIN)
             self.line(x2, y, x2 + 4, y, THIN)
-        self.text(text_x if text_x is not None else (x1 + x2) / 2, y - 1.0, label)
+        if text_x is None and abs(x2 - x1) < 8:  # narrow: label beside, outside
+            if x1 < self.w / 2:   # left end: label just past the far arrow
+                self.text(x2 + 2, y - 1.0, label, anchor="start")
+            else:
+                self.text(x1 - 2, y - 1.0, label, anchor="end")
+        else:
+            self.text(text_x if text_x is not None else (x1 + x2) / 2, y - 1.0, label)
 
     def dim_v(self, y1, y2, x, label, from_x=None, text_y=None):
         """Vertical dimension at x between y1 and y2 (text reads from the right)."""
@@ -95,8 +101,14 @@ class Sheet:
             self.arrow(x, y2, 0, -1)
             self.line(x, y1 - 4, x, y1, THIN)
             self.line(x, y2, x, y2 + 4, THIN)
-        ty = text_y if text_y is not None else (y1 + y2) / 2
-        self.text(x - 1.0, ty, label, rot=-90)
+        if text_y is None and abs(y2 - y1) < 8:  # narrow: label beyond the arrows
+            if y1 < self.h / 2:   # top end: label just past the lower arrow
+                self.text(x - 1.0, y2 + 2, label, rot=-90, anchor="end")
+            else:
+                self.text(x - 1.0, y1 - 2, label, rot=-90, anchor="start")
+        else:
+            ty = text_y if text_y is not None else (y1 + y2) / 2
+            self.text(x - 1.0, ty, label, rot=-90)
 
     def leader(self, x, y, tx, ty, lines, shelf=1):
         """Arrow at (x, y), line to (tx, ty), a short shelf, then text."""
