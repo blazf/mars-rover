@@ -19,3 +19,6 @@ DerivedData/
 
 # Social media drafts (photos of the kids stay local)
 twitter/
+
+# Build photos stay local (may show the kids)
+photos/
