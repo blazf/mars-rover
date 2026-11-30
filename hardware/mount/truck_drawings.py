@@ -275,7 +275,18 @@ def plate_3mf(path, items, bed=256.0):
             x, y, row_h = 8.0, y + row_h + gap, 0.0
         dx, dy, dz = x - bb.xmin, y - bb.ymin, -bb.zmin
         verts, tris = shape.tessellate(0.05, 0.1)
-        v = "".join(f'<vertex x="{p.x + dx:.4f}" y="{p.y + dy:.4f}" z="{p.z + dz:.4f}"/>' for p in verts)
+        # tessellate() gives every face its own vertices; weld the shared ones so
+        # the mesh is one closed skin (else the slicer's repair can fill holes)
+        index, welded, remap = {}, [], []
+        for p in verts:
+            key = (round(p.x + dx, 4), round(p.y + dy, 4), round(p.z + dz, 4))
+            if key not in index:
+                index[key] = len(welded)
+                welded.append(key)
+            remap.append(index[key])
+        tris = [(remap[a], remap[b], remap[c]) for a, b, c in tris]
+        tris = [tri for tri in tris if len(set(tri)) == 3]
+        v = "".join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}"/>' for x, y, z in welded)
         tr = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in tris)
         objects.append(f'<object id="{i}" name="{escape(name)}" type="model"><mesh>'
                        f'<vertices>{v}</vertices><triangles>{tr}</triangles></mesh></object>')
