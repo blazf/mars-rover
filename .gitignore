@@ -20,3 +20,9 @@ DerivedData/
 # Social media drafts (photos of the kids stay local)
 twitter/
 
+
+# Secrets (API keys)
+.env
+
+# Raw AI 3D model, 36 MB (kept local; truck2.py is the real design)
+hardware/truck2/view-34-hunyuan.glb
