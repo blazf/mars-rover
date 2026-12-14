@@ -39,7 +39,13 @@ Driving the Mac over Bluetooth (`mac/drive.py` without `--usb`) doesn't work wit
 
 ## Flashing
 
-`rover.uf2` in this folder is ready to use.
+`rover.uf2` in this folder is ready to use. With this firmware already on the Pico, plug in the USB cable and run:
+
+```bash
+firmware/bluepad/flash.sh
+```
+
+It reboots the Pico into its bootloader over the cable and copies `rover.uf2`. The first time (or if that fails):
 
 1. Hold the Pico's **BOOTSEL** button while plugging in the USB cable (or, while MicroPython is still on it: `.venv/bin/mpremote bootloader`). A drive called **RP2350** appears.
 2. Copy `rover.uf2` onto it. The Pico restarts with the new firmware.

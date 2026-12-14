@@ -133,7 +133,7 @@ static void drive_from_gamepad(uni_hid_device_t* d, const uni_gamepad_t* gp) {
 
     // Arcade drive, same as mac/drive.py
     float throttle = -stick(gp->axis_y);
-    float turn = stick(gp->axis_x);
+    float turn = -stick(gp->axis_x);  // flipped: the rover turned the wrong way
     float l = throttle + turn, r = throttle - turn;
     float biggest = 1.0f;
     if (l > biggest || -l > biggest) biggest = l < 0 ? -l : l;
