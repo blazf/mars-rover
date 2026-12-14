@@ -1,14 +1,16 @@
 Id	Description	Qty	Unit	Designators
 1	Cable, 2 x 16 AWG	0	m	Left motor wires, Right motor wires
-2	Cable, jumper wires, bare ends into green screw terminal, 5 wires	0	m	Control wires
-3	Connector, Battery balance lead, white 3-pin plug (same battery), 3 pins	1		BALANCE
-4	Connector, Blade fuse holder, 20 A fuse (yellow), 2 pins	1		FUSE
-5	Connector, Cytron MDD20A, motor driver, 12 pins	1		MDD20A
-6	Connector, Left motors (3), terminal strip, 2 pins	1		LEFT
-7	Connector, LiPo 2S 7.4 V 2000 mAh, XT60 female, 2 pins	1		BATTERY
-8	Connector, LiPo alarm (BX100 type), set to 3.5 V per cell, 3 pins	1		ALARM
-9	Connector, Raspberry Pi Pico, USB cable to Mac, 5 pins	1		PICO
-10	Connector, Right motors (3), terminal strip, 2 pins	1		RIGHT
-11	Connector, XT60 male, rover side, 2 pins	1		XT60
-12	Wire, 16 AWG, BK	0	m	Black power wire
-13	Wire, 16 AWG, RD	0	m	Red power wire 1, Red power wire 2
+2	Cable, 2 x 22 AWG	0	m	Buck input wires, Buck output wires
+3	Cable, jumper wires, bare ends into green screw terminal, 5 wires	0	m	Control wires
+4	Connector, 5 V buck converter MP1584EN, 4 solder pads, 4 pins	1		BUCK
+5	Connector, Battery balance lead, white 3-pin plug (same battery), 3 pins	1		BALANCE
+6	Connector, Blade fuse holder, 20 A fuse (yellow), 2 pins	1		FUSE
+7	Connector, Cytron MDD20A, motor driver, 12 pins	1		MDD20A
+8	Connector, Left motors (3), terminal strip, 2 pins	1		LEFT
+9	Connector, LiPo 2S 7.4 V 2000 mAh, XT60 female, 2 pins	1		BATTERY
+10	Connector, LiPo alarm (BX100 type), set to 3.5 V per cell, 3 pins	1		ALARM
+11	Connector, Raspberry Pi Pico 2 W, on the screw-terminal breakout, 7 pins	1		PICO
+12	Connector, Right motors (3), terminal strip, 2 pins	1		RIGHT
+13	Connector, XT60 male, rover side, 2 pins	1		XT60
+14	Wire, 16 AWG, BK	0	m	Black power wire
+15	Wire, 16 AWG, RD	0	m	Red power wire 1, Red power wire 2

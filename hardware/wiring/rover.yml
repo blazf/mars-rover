@@ -1,4 +1,4 @@
-# Mars rover – Phase 1 wiring (power + motors + Pico control)
+# Mars rover wiring (power + motors + Pico control + Pico power)
 #
 # Render:  wireviz hardware/wiring/rover.yml
 # Output:  rover.svg / rover.png / rover.html / rover.bom.tsv next to this file
@@ -6,7 +6,7 @@
 # MDD20A terminal names verified against the real board (2026-10-31).
 
 metadata:
-  title: Mars rover – Phase 1 wiring
+  title: Mars rover wiring
 
 options:
   fontname: arial
@@ -64,10 +64,17 @@ connectors:
     pinlabels: [+, "-"]
 
   PICO:
-    type: Raspberry Pi Pico
-    subtype: powered from Mac USB in Phase 1
-    pins: [4, 5, 9, 10, 8]
-    pinlabels: [GP2, GP3, GP6, GP7, GND]
+    type: Raspberry Pi Pico 2 W
+    subtype: on the screw-terminal breakout
+    pins: [4, 5, 9, 10, 8, 39, 38]
+    pinlabels: [GP2, GP3, GP6, GP7, GND, VSYS, GND]
+    notes: Powered by the buck converter from the battery. The USB cable is only for code updates.
+
+  BUCK:
+    type: 5 V buck converter MP1584EN
+    subtype: 4 solder pads
+    pinlabels: [IN+, IN-, OUT+, OUT-]
+    notes: Check OUT = 5.0 V with a multimeter BEFORE wiring it to the Pico. No reverse polarity protection, check IN+ / IN- twice.
 
 cables:
   W_BATT_POS:
@@ -109,6 +116,15 @@ cables:
     type: jumper wires, bare ends into green screw terminal
     colors: [YE, OG, GN, BU, BK]
     notes: Shared ground between Pico and MDD20A is essential.
+  W_BUCK_IN:
+    wirecount: 2
+    gauge: 22 AWG
+    colors: [RD, BK]
+    notes: Into the driver's POWER screws, together with the thick power wires.
+  W_BUCK_OUT:
+    wirecount: 2
+    gauge: 22 AWG
+    colors: [RD, BK]
 
 connections:
   # Battery + -> fuse -> switch -> driver
@@ -148,3 +164,11 @@ connections:
   - - BALANCE: [1, 2, 3]
     - -->
     - ALARM: [1, 2, 3]
+
+  # Pico power: battery (after fuse) -> buck converter -> Pico VSYS
+  - - BUCK: [1, 2]
+    - W_BUCK_IN: [1, 2]
+    - MDD20A: [1, 2]
+  - - BUCK: [3, 4]
+    - W_BUCK_OUT: [1, 2]
+    - PICO: [39, 38]

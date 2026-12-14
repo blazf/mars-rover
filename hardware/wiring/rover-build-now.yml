@@ -1,4 +1,4 @@
-# Mars rover – Phase 1 wiring, BUILD NOW version (power switch not installed yet)
+# Mars rover wiring, BUILD NOW version (power switch not installed yet)
 #
 # Same as rover.yml, but without the Pololu power switch: the fuse goes straight
 # to the motor driver and unplugging the XT60 is the on/off switch.
@@ -6,7 +6,7 @@
 # Render:  wireviz hardware/wiring/rover-build-now.yml
 
 metadata:
-  title: Mars rover – Phase 1 wiring (build now, no switch)
+  title: Mars rover wiring (build now, no switch)
 
 options:
   fontname: arial
@@ -58,11 +58,17 @@ connectors:
     pinlabels: [+, "-"]
 
   PICO:
-    type: Raspberry Pi Pico
-    subtype: USB cable to Mac
-    pins: [4, 5, 9, 10, 8]
-    pinlabels: [GP2, GP3, GP6, GP7, GND]
-    notes: Powered by USB only – no battery wire to the Pico.
+    type: Raspberry Pi Pico 2 W
+    subtype: on the screw-terminal breakout
+    pins: [4, 5, 9, 10, 8, 39, 38]
+    pinlabels: [GP2, GP3, GP6, GP7, GND, VSYS, GND]
+    notes: Powered by the buck converter from the battery. The USB cable is only for code updates.
+
+  BUCK:
+    type: 5 V buck converter MP1584EN
+    subtype: 4 solder pads
+    pinlabels: [IN+, IN-, OUT+, OUT-]
+    notes: Check OUT = 5.0 V with a multimeter BEFORE wiring it to the Pico. No reverse polarity protection, check IN+ / IN- twice.
 
 cables:
   Red power wire 1:
@@ -93,6 +99,15 @@ cables:
     type: jumper wires, bare ends into green screw terminal
     colors: [YE, OG, GN, BU, BK]
     notes: Black = shared ground, essential!
+  Buck input wires:
+    wirecount: 2
+    gauge: 22 AWG
+    colors: [RD, BK]
+    notes: Into the driver's POWER screws, together with the thick power wires.
+  Buck output wires:
+    wirecount: 2
+    gauge: 22 AWG
+    colors: [RD, BK]
 
 connections:
   - - BATTERY
@@ -119,3 +134,11 @@ connections:
   - - BALANCE: [1, 2, 3]
     - -->
     - ALARM: [1, 2, 3]
+
+  # Pico power: battery (after fuse) -> buck converter -> Pico VSYS
+  - - BUCK: [1, 2]
+    - Buck input wires: [1, 2]
+    - MDD20A: [1, 2]
+  - - BUCK: [3, 4]
+    - Buck output wires: [1, 2]
+    - PICO: [39, 38]

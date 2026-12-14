@@ -2,7 +2,7 @@
 
 ## Build now (power switch not here yet)
 
-![Phase 1 wiring, no switch](../hardware/wiring/rover-build-now.svg)
+![Wiring, no switch](../hardware/wiring/rover-build-now.svg)
 
 Source: [`hardware/wiring/rover-build-now.yml`](../hardware/wiring/rover-build-now.yml). The XT60 plug is the on/off switch until the power switch arrives.
 
@@ -17,9 +17,18 @@ Source: [`hardware/wiring/rover-build-now.yml`](../hardware/wiring/rover-build-n
 7. **Lift the wheels off the table**, put the 20 A fuse in, plug in the battery.
 8. Press the driver's **test buttons** (M1A, M1B, M2A, M2B, bottom-left of the board) to spin each side. If a side spins backwards, swap that side's two motor wires.
 
-## Final Phase 1 wiring (with power switch)
+### Adding the Pico power chip
 
-![Phase 1 wiring diagram](../hardware/wiring/rover.svg)
+9. **Unplug the battery** again.
+10. Solder a red and a black wire (22 AWG) to the buck converter's **IN+** and **IN−** pads, and another pair to **OUT+** and **OUT−**.
+11. Screw the IN wires into the driver's **POWER +** and **POWER −** screws, together with the thick power wires. Red to +, black to −: the chip has no reverse polarity protection.
+12. **Before** touching the Pico: plug in the battery and measure OUT+ to OUT− with a multimeter. It must read about **5 V**. Unplug the battery.
+13. Screw OUT+ into the breakout's **VSYS** terminal (pin 39) and OUT− into **GND** (pin 38).
+14. Plug in the battery: the Pico starts without the USB cable.
+
+## Final wiring (with power switch)
+
+![Wiring diagram](../hardware/wiring/rover.svg)
 
 Source: [`hardware/wiring/rover.yml`](../hardware/wiring/rover.yml) (WireViz). Edit the YAML and re-run `wireviz hardware/wiring/rover.yml` to update the picture.
 
@@ -93,13 +102,13 @@ The right side is wired crossed because its motors are mirrored. Check: the test
 
 The **Pico 2 W** has the same pinout as the Pico, so it uses exactly the same wires and pins. Its LED sits on the wireless chip: the firmware blinks it while waiting for Bluetooth and keeps it solid once the Mac is connected.
 
-## Powering the Pico from the battery (Phase 2)
+## Powering the Pico from the battery
 
-On the USB cable the Mac powers the Pico. To drive without the cable, the 5 V buck converter (MP1584EN board, see the [BOM](bom.md)) powers it from the battery. It has four solder pads, no wires: IN− and IN+ on one side, OUT− and OUT+ on the other.
+On the USB cable the Mac powers the Pico. The 5 V buck converter (MP1584EN board, see the [BOM](bom.md)) powers it from the battery, so it drives without the cable. It is in both diagrams above. It has four solder pads, no wires: IN− and IN+ on one side, OUT− and OUT+ on the other.
 
 | From | To |
 |---|---|
-| Buck IN+ | battery + **after the fuse** (driver POWER + screw) |
+| Buck IN+ | battery + **after the fuse and switch** (driver POWER + screw) |
 | Buck IN− | battery − (driver POWER − screw) |
 | Buck OUT+ (5 V) | Pico **VSYS**, physical pin **39** |
 | Buck OUT− | Pico **GND**, physical pin **38** |
@@ -132,7 +141,7 @@ Battery − ────────────────────┴─�
 
 | Pico pin | Use | Phase |
 |---|---|---|
-| VSYS (pin 39), GND (pin 38) | 5 V from the buck converter | 2 |
+| VSYS (pin 39), GND (pin 38) | 5 V from the buck converter | 1 |
 | GP2, GP3 | Left motors PWM, DIR | 1 |
 | GP6, GP7 | Right motors PWM, DIR | 1 |
 | GP27 / ADC1 | Potentiometer test | 1 |
