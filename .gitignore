@@ -26,3 +26,6 @@ twitter/
 
 # Raw AI 3D model, 36 MB (kept local; truck2.py is the real design)
 hardware/truck2/view-34-hunyuan.glb
+
+# Pico C build output
+firmware/bluepad/build/

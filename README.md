@@ -28,21 +28,23 @@ A parent-and-kid project: a six-wheeled Mars-style rover built on a DAGU Wild Th
 ├── README.md
 ├── docs/                 # documentation + photos
 ├── hardware/wiring/      # WireViz source (rover.yml) and rendered diagrams
-├── firmware/             # MicroPython for the Pico (main.py, motor_test.py)
+├── firmware/             # MicroPython for the Pico (main.py, motor_test.py); bluepad/ = Xbox controller straight to the Pico (C)
 ├── mac/                  # Drive from the Mac with an Xbox controller
 └── app/ios/              # iPhone app + Xbox controller      (coming soon)
 ```
 
 ## Driving
 
+**Xbox controller straight to the Pico, no Mac:** flash [`firmware/bluepad`](firmware/bluepad) and pair the controller with the rover (see its README). The steps below are for the MicroPython firmware, with the Mac in between.
+
 1. **Pair the Xbox controller with the Mac** (System Settings → Bluetooth; hold the controller's pair button until the Xbox logo flashes fast), or plug it in with a USB-C cable.
 2. Plug in the battery. The Pico's LED blinks while it waits for Bluetooth.
 3. Run:
 
 ```bash
-pip install -r mac/requirements.txt
-python mac/drive.py          # over Bluetooth, finds the rover named "Rover"
-python mac/drive.py --usb    # over the USB cable
+python3 -m venv .venv && .venv/bin/pip install -r mac/requirements.txt   # once
+.venv/bin/python mac/drive.py          # over Bluetooth, finds the rover named "Rover"
+.venv/bin/python mac/drive.py --usb    # over the USB cable
 ```
 
 The first time, macOS asks for Bluetooth access for the app running the script (Terminal, or Claude): allow it in System Settings → Privacy & Security → Bluetooth. When connected, the Pico's LED stays on.
@@ -54,7 +56,7 @@ The first time, macOS asks for Bluetooth access for the app running the script (
 | Hold **RB** | Turbo |
 | Hold **B** | Stop |
 
-Speed is capped at **20 %** for testing. Raise it with `--max`, e.g. `python mac/drive.py --max 50` (normal 50 %, turbo 100 % with `--max 100`).
+Speed is capped at **20 %** for testing. Raise it with `--max`, e.g. `.venv/bin/python mac/drive.py --max 50` (normal 50 %, turbo 100 % with `--max 100`).
 
 Ctrl-C quits. If the script stops, the cable comes out or Bluetooth drops, the Pico stops the motors within 0.3 s.
 
