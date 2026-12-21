@@ -21,7 +21,7 @@ FRAME_X = DECK_L / 2 - (f.BASE_L / 2 + 11)       # frame's lugs at the deck's fr
 
 COL = {"frame": (38, 38, 42), "driver": (40, 110, 60), "breakout": (60, 70, 160),
        "deck": (52, 54, 60), "chassis": (70, 72, 78), "tyre": (28, 28, 30), "hub": (200, 202, 208),
-       "axle": (150, 150, 155)}
+       "axle": (150, 150, 155), "buck": (190, 120, 40)}
 
 
 def ycyl(x, z, y0, y1, d):
