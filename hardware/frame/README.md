@@ -25,7 +25,7 @@ Rebuild after changing a number:
 | `shelf` | 100 × 112 × 8 | Flat plate with the Pico board standoffs and wire slots. Prints flat with the standoffs up. |
 | `guard` | 100 × 112 × 35 | Roof over the Pico board for when the rover falls or rolls over, with a pocket for the buck converter underneath. Prints upside down (roof on the bed). |
 
-All parts print without supports in black PLA: about 75 g for base and shelf, up to 70 g for the guard. Use 0.2 mm layers and 3 walls (4 walls for the guard).
+All parts print without supports in PLA (we used black for base and shelf, yellow for the guard): about 75 g for base and shelf, up to 70 g for the guard. Use 0.2 mm layers and 3 walls (4 walls for the guard).
 
 ## Screws (DFDU M3 kit)
 

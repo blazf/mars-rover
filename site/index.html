@@ -275,12 +275,12 @@
         wireless chip, the motor pins and the 3.3 V supply were all fine, and a fresh copy of the program brought it back.</p>
       <div class="lesson"><b>What we learned:</b> the multimeter showed the buck converter putting out 5.64 V, above the
         Pico's 5.5 V limit. Now we measure every new converter before connecting it: 5.0 to 5.2 V, or it doesn't go in.</div>
-      <p>To protect the boards next time, we designed a <b>top guard</b>: a roof over the Pico that bolts on with longer
+      <p>To protect the boards next time, we designed a <b>top guard</b>: a bright yellow roof over the Pico that bolts on with longer
         screws, with a pocket underneath where the buck converter is held by a zip tie.</p>
       <p>We printed it, soldered in a fresh buck converter that measured in range, and bolted the roof on. It works great:
         the rover drives on its battery with the electronics tucked safely under the roof.</p>
       <div class="gallery contain">
-        <figure><img src="img/render-guard.jpg" alt="Render of the frame with the top guard" loading="lazy"><figcaption>The frame with its new roof: Pico board on the shelf, buck converter in the pocket</figcaption></figure>
+        <figure><img src="img/render-guard.jpg" alt="Render of the frame with the top guard" loading="lazy"><figcaption>The frame with its new yellow roof: Pico board on the shelf, buck converter in the pocket</figcaption></figure>
         <figure><img src="img/render-rover.jpg" alt="Render of the rover with the guarded frame" loading="lazy"><figcaption>The whole rover with the roof on</figcaption></figure>
       </div>
     </article>
@@ -290,8 +290,8 @@
 
 <section id="model"><div class="wrap">
   <h2><small>3D model</small>The frame and roof on the rover</h2>
-  <p class="lead">Drag to spin, scroll or pinch to zoom. Everything was designed in code with CadQuery and printed in
-    black PLA on a Bambu Lab P2S.</p>
+  <p class="lead">Drag to spin, scroll or pinch to zoom. Everything was designed in code with CadQuery and printed on a
+    Bambu Lab P2S: the frame in black PLA, the roof in yellow.</p>
   <div class="tabs" id="tabs">
     <button class="on" data-src="3d/index.html?m=rover.glb&amp;d=1150&amp;ty=60">On the rover</button>
     <button data-src="3d/index.html?m=frame.glb">Frame only</button>
@@ -321,7 +321,7 @@
     <div class="part"><b>MP1584EN buck converter</b><span>Battery down to 5 V for the Pico</span></div>
     <div class="part"><b>Screw-terminal board</b><span>Every Pico pin gets a screw, nothing shakes loose</span></div>
     <div class="part"><b>Xbox Wireless Controller</b><span>Pairs straight with the Pico</span></div>
-    <div class="part"><b>3D-printed frame</b><span>Base, shelf and top guard, M3 screws into trapped nuts</span></div>
+    <div class="part"><b>3D-printed frame</b><span>Black base and shelf, yellow roof, M3 screws into trapped nuts</span></div>
   </div>
   <p class="hint">Full list with reasons and links: <a href="https://github.com/blazf/mars-rover/blob/main/docs/bom.md">bill of materials</a>.</p>
 </div></section>

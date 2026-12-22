@@ -9,7 +9,7 @@ import frame as f
 from frame import box, BREAKOUT, DRIVER
 
 RGB = {"black": (38, 38, 42), "driver": (40, 110, 60), "breakout": (60, 70, 160), "deck": (125, 128, 135),
-       "buck": (190, 120, 40), "screw": (190, 192, 198)}
+       "buck": (190, 120, 40), "screw": (190, 192, 198), "yellow": (235, 190, 30)}
 
 
 def boards():
@@ -90,7 +90,9 @@ def main():
     print("fit check:", "OK" if not bad else f"{bad} problems")
 
     scene = trimesh.Scene()
-    shapes = [(n, s, f.PARTS[n][1]) for n, s in built.items()] + [(n, s, n) for n, s in env.items()]
+    # we printed the guard in yellow
+    shapes = [(n, s, "yellow" if n == "guard" else f.PARTS[n][1]) for n, s in built.items()]
+    shapes += [(n, s, n) for n, s in env.items()]
     shapes += [(n, s, "screw") for n, s in screws().items()]
     shapes.append(("deck", box(-120, 120, -60.5, 60.5, -3, 0), "deck"))
     for name, shape, colour in shapes:

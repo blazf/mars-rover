@@ -21,7 +21,7 @@ FRAME_X = DECK_L / 2 - (f.BASE_L / 2 + 11)       # frame's lugs at the deck's fr
 
 COL = {"frame": (38, 38, 42), "driver": (40, 110, 60), "breakout": (60, 70, 160),
        "deck": (52, 54, 60), "chassis": (70, 72, 78), "tyre": (28, 28, 30), "hub": (200, 202, 208),
-       "axle": (150, 150, 155), "buck": (190, 120, 40)}
+       "axle": (150, 150, 155), "buck": (190, 120, 40), "yellow": (235, 190, 30)}
 
 
 def ycyl(x, z, y0, y1, d):
@@ -50,7 +50,8 @@ def main():
     scene = trimesh.Scene()
     built = f.build_all()
     items = rover()
-    items += [(n, s.translate((FRAME_X, 0, 0)), "frame") for n, s in built.items()]
+    items += [(n, s.translate((FRAME_X, 0, 0)), "yellow" if n == "guard" else "frame")   # guard printed in yellow
+              for n, s in built.items()]
     items += [(n, s.translate((FRAME_X, 0, 0)), n) for n, s in boards().items()]
     for name, shape, colour in items:
         verts, tris = shape.val().tessellate(0.2, 0.2)
