@@ -1,5 +1,7 @@
 # Mars Rover 🚀
 
+**Website:** [blazf.github.io/mars-rover](https://blazf.github.io/mars-rover/) (build report with photos and a 3D model)
+
 A parent-and-kid project: a six-wheeled Mars-style rover built on a DAGU Wild Thumper 6WD chassis, driven by a Raspberry Pi Pico and controlled with an Xbox controller through an iPhone.
 
 ![The chassis with all six motors wired to a terminal strip](docs/images/2026-10-18-chassis-wired.jpg)

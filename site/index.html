@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Rover: build report</title>
+<meta name="description" content="A parent-and-kid project: a six-wheeled Mars-style rover, driven by a Raspberry Pi Pico 2 W and an Xbox controller.">
+<meta property="og:title" content="Mars Rover: build report">
+<meta property="og:description" content="A six-wheeled rover we're building together, from the first wheel spin to Xbox control.">
+<meta property="og:image" content="img/chassis.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<style>
+  :root {
+    --bg: #17110e; --panel: #221915; --line: #3a2b24; --text: #f3e9e2; --muted: #b8a69a;
+    --mars: #e0603a; --mars-soft: #f08a5d; --dust: #c9a27e; --ok: #7cc48b;
+    --radius: 14px; --wide: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--mars-soft); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+  h2 { font-size: clamp(26px, 4vw, 36px); margin-top: 0; }
+  h2 small { display: block; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+             color: var(--mars); margin-bottom: 8px; font-weight: 600; }
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .lead { color: var(--muted); font-size: 19px; max-width: 720px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(23,17,14,.88); backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 20px; align-items: center; height: 54px; overflow-x: auto; white-space: nowrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  nav .brand { color: var(--text); font-weight: 700; margin-right: auto; }
+
+  /* hero */
+  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end;
+          background: linear-gradient(180deg, rgba(23,17,14,.15) 0%, rgba(23,17,14,.55) 55%, var(--bg) 100%),
+                      url(img/chassis.jpg) center 40% / cover no-repeat; }
+  .hero .wrap { padding-bottom: 56px; }
+  .hero h1 { font-size: clamp(40px, 8vw, 84px); letter-spacing: -.02em; margin-bottom: 10px;
+             text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+  .hero p { font-size: clamp(18px, 2.4vw, 22px); max-width: 640px; text-shadow: 0 1px 12px rgba(0,0,0,.7); margin: 0; }
+  .pill { display: inline-block; background: var(--mars); color: #fff; font-weight: 600; font-size: 14px;
+          padding: 4px 12px; border-radius: 99px; margin-bottom: 18px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 34px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .stat b { display: block; font-size: 30px; color: var(--mars-soft); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 15px; }
+
+  /* phases */
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .phase .tag { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; display: inline-block; margin-bottom: 10px; }
+  .done { background: rgba(124,196,139,.15); color: var(--ok); }
+  .next { background: rgba(201,162,126,.15); color: var(--dust); }
+  .phase p { color: var(--muted); margin: 0; }
+
+  /* flow */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 30px 0 10px; }
+  .node { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 16px; text-align: center; }
+  .node .ico { font-size: 30px; }
+  .node b { display: block; margin: 4px 0 2px; }
+  .node span { color: var(--muted); font-size: 14px; }
+  .arrow { align-self: center; color: var(--mars); font-size: 22px; font-weight: 700; text-align: center; min-width: 70px; }
+  .arrow small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+  @media (max-width: 700px) { .arrow { flex-basis: 100%; min-width: 0; font-size: 0; }
+    .arrow::before { content: "↓"; font-size: 22px; display: block; }
+    .viewer { height: 440px; } }
+
+  /* controls */
+  table { border-collapse: collapse; width: 100%; margin-top: 18px; }
+  td, th { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  kbd { background: #2e231e; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px;
+        padding: 1px 8px; font: 600 14px system-ui, sans-serif; color: var(--text); }
+
+  /* timeline */
+  .timeline { position: relative; margin-top: 36px; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .entry { position: relative; padding-left: 46px; margin-bottom: 56px; }
+  .entry::before { content: ""; position: absolute; left: 3px; top: 7px; width: 18px; height: 18px; border-radius: 50%;
+                   background: var(--bg); border: 3px solid var(--mars); }
+  .entry time { color: var(--mars-soft); font-weight: 600; font-size: 15px; letter-spacing: .04em; }
+  .entry h3 { font-size: 24px; margin: 4px 0 10px; }
+  .entry p, .entry li { color: #ddd0c6; }
+  .entry ul { padding-left: 20px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 16px; }
+  .gallery figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; transition: transform .25s; }
+  .gallery img:hover { transform: scale(1.03); }
+  .gallery figcaption { font-size: 14px; color: var(--muted); padding: 8px 10px; }
+  .gallery.contain img { object-fit: contain; background: #fff; }
+  .lesson { border-left: 3px solid var(--mars); background: var(--panel); padding: 12px 16px; border-radius: 0 10px 10px 0;
+            margin-top: 14px; color: #ddd0c6; }
+  .lesson b { color: var(--text); }
+
+  /* 3d + wiring */
+  .viewer { margin-top: 26px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+            height: min(70vh, 620px); background: #f4f4f2; position: relative; }
+  .viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .tabs { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  .tabs button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 99px;
+                 padding: 7px 16px; font: inherit; font-size: 15px; cursor: pointer; }
+  .tabs button.on { background: var(--mars); border-color: var(--mars); }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .wiring { margin-top: 26px; background: #fff; border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+  .wiring img { min-width: 700px; }
+
+  /* parts */
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
+  .part { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .part b { display: block; }
+  .part span { color: var(--muted); font-size: 15px; }
+
+  footer { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+  /* lightbox */
+  #lb { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center;
+        z-index: 20; cursor: zoom-out; padding: 20px; }
+  #lb.on { display: flex; }
+  #lb img { max-height: 92vh; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">🚀 Mars Rover</a>
+  <a href="#how">How it works</a>
+  <a href="#log">Build log</a>
+  <a href="#model">3D model</a>
+  <a href="#wiring">Wiring</a>
+  <a href="#parts">Parts</a>
+  <a href="#next">What's next</a>
+  <a href="https://github.com/blazf/mars-rover">GitHub</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="pill">Build report · December 2026</span>
+  <h1>Mars Rover</h1>
+  <p>A parent-and-kid project: a six-wheeled, Mars-style rover that we drive around the house with an Xbox controller.</p>
+</div></header>
+
+<main>
+<section style="border-top:0; padding-top:40px"><div class="wrap">
+  <p class="lead">We started in October with a box of parts and a chassis. Two months later the rover drives on its own battery,
+    listens straight to an Xbox controller over Bluetooth, and carries a 3D-printed frame we designed ourselves.
+    This page is the story so far.</p>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>wheels, each with its own motor</span></div>
+    <div class="stat"><b>20 A</b><span>per side, from the motor driver</span></div>
+    <div class="stat"><b>7.4 V</b><span>2-cell LiPo battery</span></div>
+    <div class="stat"><b>0.3 s</b><span>to stop if the signal is lost</span></div>
+    <div class="stat"><b>3</b><span>3D-printed parts in the frame</span></div>
+  </div>
+  <div class="phases">
+    <div class="phase"><span class="tag done">✓ Done</span><h3>1. Drive</h3>
+      <p>The Pico drives both sides of the rover. First from the Mac over a USB cable, with the Xbox controller plugged into the Mac.</p></div>
+    <div class="phase"><span class="tag done">✓ Done</span><h3>2. Wireless</h3>
+      <p>A Pico 2 W runs from the battery and talks to the Xbox controller by itself. No cables, no computer.</p></div>
+    <div class="phase"><span class="tag next">Next</span><h3>3. Payload</h3>
+      <p>Things on top: a robot arm, lights, a horn, a camera, all on the same controller.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2><small>How it works</small>From thumb stick to wheels</h2>
+  <p class="lead">The controller tells the Pico where the stick is. The Pico turns that into a speed for the left wheels and
+    one for the right wheels, and the motor driver feeds the battery's power to the motors.</p>
+  <div class="flow">
+    <div class="node"><div class="ico">🎮</div><b>Xbox controller</b><span>Left stick, buttons</span></div>
+    <div class="arrow">→<small>Bluetooth</small></div>
+    <div class="node"><div class="ico">🧠</div><b>Pico 2 W</b><span>Bluepad32 firmware in C</span></div>
+    <div class="arrow">→<small>4 wires</small></div>
+    <div class="node"><div class="ico">⚡</div><b>Cytron MDD20A</b><span>Motor driver, 2 channels</span></div>
+    <div class="arrow">→<small>3 motors per side</small></div>
+    <div class="node"><div class="ico">🛞</div><b>6 wheels</b><span>Tank steering</span></div>
+  </div>
+  <p class="hint">The battery feeds the motor driver through a 20 A fuse, and a small buck converter turns 7.4 V into 5 V for the Pico.</p>
+
+  <table>
+    <tr><th>Control</th><th>What it does</th></tr>
+    <tr><td>Left stick</td><td>Drive forward, back, and turn</td></tr>
+    <tr><td><kbd>RB</kbd> held</td><td>Turbo: double speed</td></tr>
+    <tr><td><kbd>B</kbd> held</td><td>Stop</td></tr>
+    <tr><td>D-pad up / down</td><td>Speed level: 20, 35, 50, 75 or 100 %. It starts at 20 % every time.</td></tr>
+  </table>
+  <p class="hint">Safety first: if the controller disconnects, the rover stops in under a second. The light on the Pico blinks while it waits for the controller and stays on once it's connected.</p>
+</div></section>
+
+<section id="log"><div class="wrap">
+  <h2><small>Build log</small>Two months, step by step</h2>
+  <div class="timeline">
+
+    <article class="entry">
+      <time>17 October 2026</time>
+      <h3>Taking stock</h3>
+      <p>We started with what we already had: a Raspberry Pi Pico and an electronics kit full of LEDs, buttons and sensors.</p>
+      <div class="gallery"><figure><img src="img/pico.jpg" alt="Raspberry Pi Pico" loading="lazy"><figcaption>The first brain: a Raspberry Pi Pico</figcaption></figure></div>
+    </article>
+
+    <article class="entry">
+      <time>18 October 2026</time>
+      <h3>First drive</h3>
+      <p>We put the DAGU Wild Thumper chassis together. Each of its six wheels has its own motor, and the three on each side
+        share a terminal strip in the middle. We connected the battery straight to the motors and the rover took off.</p>
+      <p>Then we chose the real parts. Three stuck motors on one side can pull about 20 A, so we needed a big motor driver,
+        plus a fuse and a battery alarm so the LiPo stays safe.</p>
+      <div class="gallery">
+        <figure><img src="img/chassis.jpg" alt="Chassis with six wheels" loading="lazy"><figcaption>Six motors wired to a terminal strip</figcaption></figure>
+        <figure><img src="img/lipo.jpg" alt="LiPo battery" loading="lazy"><figcaption>7.4 V, 2000 mAh LiPo with an XT60 plug</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <time>31 October 2026</time>
+      <h3>Parts arrived, first code-driven spin</h3>
+      <p>The Cytron MDD20A has test buttons that spin each side without any code. They showed that the right side ran
+        backwards, because the right motors face the other way, so we swapped its two wires. After that, the Pico ran
+        each side forward and back at 30 %.</p>
+      <p>By the evening the rover drove from the Mac: an Xbox controller plugged into the Mac, a Python script sending
+        <code>D left right</code> commands down a USB cable, and a watchdog on the Pico that stops the motors if the
+        commands stop for 0.3 seconds.</p>
+      <div class="gallery">
+        <figure><img src="img/driver.jpg" alt="MDD20A motor driver" loading="lazy"><figcaption>MDD20A: 20 A per channel, test buttons on board</figcaption></figure>
+        <figure><img src="img/alarm.jpg" alt="LiPo alarm" loading="lazy"><figcaption>Battery alarm: beeps below 3.5 V per cell</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <time>19 to 29 November 2026</time>
+      <h3>Going wireless, and a truck</h3>
+      <p>A Pico 2 W arrived. It has the same pins plus Bluetooth, so the Mac could now drive the rover with no cable.
+        A screw-terminal board holds the Pico so no wire can shake loose.</p>
+      <p>Next, a home for the electronics. We measured the deck's hole grid and the two boards with a ruler, drew a truck
+        with a satellite dish and an exhaust pipe, and turned it into a 3D model in black and red.</p>
+      <div class="gallery">
+        <figure><img src="img/breakout.jpg" alt="Pico 2 W on screw terminal board" loading="lazy"><figcaption>Pico 2 W on its screw-terminal board</figcaption></figure>
+        <figure><img src="img/measure-deck.jpg" alt="Hand measurements of the deck" loading="lazy"><figcaption>Measuring the deck: 12.1 cm, 11 holes</figcaption></figure>
+        <figure><img src="img/sketch.jpg" alt="Hand sketch of the truck" loading="lazy"><figcaption>The truck sketch</figcaption></figure>
+        <figure><img src="img/truck.jpg" alt="3D model of the truck" loading="lazy"><figcaption>…and the 3D model</figcaption></figure>
+        <figure><img src="img/wired.jpg" alt="Motor driver on the deck" loading="lazy"><figcaption>Driver on the deck, wired up</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <time>5 December 2026</time>
+      <h3>Simpler is better: the frame</h3>
+      <p>The truck needed more colours than we had filament for, so we parked it and designed a plain black frame: a base
+        that holds the motor driver, and a shelf above it for the Pico. Every screw goes into a trapped nut, so it comes
+        apart as often as we like. The truck can come back later as a shell over the frame.</p>
+      <p>You can spin the frame around in the <a href="#model">3D model</a> below.</p>
+    </article>
+
+    <article class="entry">
+      <time>13 December 2026</time>
+      <h3>Xbox controller straight to the Pico</h3>
+      <p>Until now the Mac was always in the middle. We swapped the Pico's MicroPython program for a C program built on
+        <a href="https://github.com/ricardoquesada/bluepad32">Bluepad32</a>, so the Xbox controller pairs directly with the
+        Pico. The first drive had left and right swapped; one minus sign fixed it.</p>
+      <p>A small 5 V buck converter now powers the Pico from the rover's battery, so the USB cable can come out.</p>
+    </article>
+
+    <article class="entry">
+      <time>20 December 2026</time>
+      <h3>A tumble, and a roof</h3>
+      <p>The rover had its first accident. Afterwards the Pico froze, so we tested it piece by piece over USB: the
+        wireless chip, the motor pins and the 3.3 V supply were all fine, and a fresh copy of the program brought it back.</p>
+      <div class="lesson"><b>What we learned:</b> the multimeter showed the buck converter putting out 5.64 V, above the
+        Pico's 5.5 V limit. Now we measure every new converter before connecting it: 5.0 to 5.2 V, or it doesn't go in.</div>
+      <p>To protect the boards next time, we designed a <b>top guard</b>: a roof over the Pico that bolts on with longer
+        screws, with a pocket underneath where the buck converter is held by a zip tie.</p>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <h2><small>3D model</small>The frame on the rover</h2>
+  <p class="lead">Drag to spin, scroll or pinch to zoom. Everything was designed in code with CadQuery and printed in
+    black PLA on a Bambu Lab P2S.</p>
+  <div class="tabs" id="tabs">
+    <button class="on" data-src="3d/index.html?m=rover.glb&amp;d=1150&amp;ty=60">On the rover</button>
+    <button data-src="3d/index.html?m=frame.glb">Frame only</button>
+  </div>
+  <div class="viewer"><iframe id="viewer" title="3D model of the rover" loading="lazy"
+      src="3d/index.html?m=rover.glb&amp;d=1150&amp;ty=60"></iframe></div>
+  <div class="gallery" style="margin-top:22px">
+    <figure><img src="img/deck.jpg" alt="Deck plate on chassis" loading="lazy"><figcaption>The deck the frame bolts onto</figcaption></figure>
+    <figure><img src="img/measure-boards.jpg" alt="Board measurements" loading="lazy"><figcaption>Board hole spacing, measured by hand</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="wiring"><div class="wrap">
+  <h2><small>Wiring</small>Every wire, on one page</h2>
+  <p class="lead">The diagram is written as text and drawn by <a href="https://github.com/wireviz/WireViz">WireViz</a>.
+    Battery → fuse → motor driver → motors, with the buck converter feeding the Pico. Click it to open it full size.</p>
+  <div class="wiring"><a href="img/wiring.svg"><img src="img/wiring.svg" alt="Wiring diagram" loading="lazy"></a></div>
+</div></section>
+
+<section id="parts"><div class="wrap">
+  <h2><small>Parts</small>What it's made of</h2>
+  <div class="parts">
+    <div class="part"><b>DAGU Wild Thumper 6WD</b><span>Chassis with six gear motors and big tyres</span></div>
+    <div class="part"><b>Raspberry Pi Pico 2 W</b><span>The brain, with Bluetooth built in</span></div>
+    <div class="part"><b>Cytron MDD20A</b><span>Dual motor driver, 20 A per side</span></div>
+    <div class="part"><b>2S LiPo, 7.4 V 2000 mAh</b><span>With XT60 plug, 20 A fuse and a low-voltage alarm</span></div>
+    <div class="part"><b>MP1584EN buck converter</b><span>Battery down to 5 V for the Pico</span></div>
+    <div class="part"><b>Screw-terminal board</b><span>Every Pico pin gets a screw, nothing shakes loose</span></div>
+    <div class="part"><b>Xbox Wireless Controller</b><span>Pairs straight with the Pico</span></div>
+    <div class="part"><b>3D-printed frame</b><span>Base, shelf and top guard, M3 screws into trapped nuts</span></div>
+  </div>
+  <p class="hint">Full list with reasons and links: <a href="https://github.com/blazf/mars-rover/blob/main/docs/bom.md">bill of materials</a>.</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <h2><small>What's next</small>Coming up</h2>
+  <div class="phases">
+    <div class="phase"><h3>🛡️ Print the guard</h3><p>Fit the top guard and the new buck converter, then drive it over something bumpy.</p></div>
+    <div class="phase"><h3>🔋 Battery gauge</h3><p>Let the Pico measure the battery and slow down before the alarm goes off.</p></div>
+    <div class="phase"><h3>🦾 Robot arm</h3><p>Our next project: an arm with servos, driven by the same Xbox controller.</p></div>
+    <div class="phase"><h3>🚚 The truck returns</h3><p>Print the truck as a shell over the frame once we have more colours.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  All code, 3D models and wiring are on <a href="https://github.com/blazf/mars-rover">GitHub</a>.
+</div></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  document.querySelectorAll(".gallery img").forEach(img => img.onclick = () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("on");
+  });
+  lb.onclick = () => lb.classList.remove("on");
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+  const frame = document.getElementById("viewer");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+    frame.src = b.dataset.src;
+  });
+</script>
+</body>
+</html>
