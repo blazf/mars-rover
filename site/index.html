@@ -97,7 +97,8 @@
   .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; transition: transform .25s; }
   .gallery img:hover { transform: scale(1.03); }
   .gallery figcaption { font-size: 14px; color: var(--muted); padding: 8px 10px; }
-  .gallery.contain img { object-fit: contain; background: #fff; }
+  .gallery.contain { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .gallery.contain img { object-fit: contain; background: #f2f2f1; aspect-ratio: 3 / 2; }
   .lesson { border-left: 3px solid var(--mars); background: var(--panel); padding: 12px 16px; border-radius: 0 10px 10px 0;
             margin-top: 14px; color: #ddd0c6; }
   .lesson b { color: var(--text); }
@@ -138,7 +139,6 @@
   <a href="#model">3D model</a>
   <a href="#wiring">Wiring</a>
   <a href="#parts">Parts</a>
-  <a href="#next">What's next</a>
   <a href="https://github.com/blazf/mars-rover">GitHub</a>
 </div></nav>
 
@@ -151,7 +151,7 @@
 <main>
 <section style="border-top:0; padding-top:40px"><div class="wrap">
   <p class="lead">We started in October with a box of parts and a chassis. Two months later the rover drives on its own battery,
-    listens straight to an Xbox controller over Bluetooth, and carries a 3D-printed frame we designed ourselves.
+    listens straight to an Xbox controller over Bluetooth, and carries a 3D-printed frame we designed ourselves, with a roof that keeps the electronics safe when it tips over.
     This page is the story so far.</p>
   <div class="stats">
     <div class="stat"><b>6</b><span>wheels, each with its own motor</span></div>
@@ -277,13 +277,19 @@
         Pico's 5.5 V limit. Now we measure every new converter before connecting it: 5.0 to 5.2 V, or it doesn't go in.</div>
       <p>To protect the boards next time, we designed a <b>top guard</b>: a roof over the Pico that bolts on with longer
         screws, with a pocket underneath where the buck converter is held by a zip tie.</p>
+      <p>We printed it, soldered in a fresh buck converter that measured in range, and bolted the roof on. It works great:
+        the rover drives on its battery with the electronics tucked safely under the roof.</p>
+      <div class="gallery contain">
+        <figure><img src="img/render-guard.jpg" alt="Render of the frame with the top guard" loading="lazy"><figcaption>The frame with its new roof: Pico board on the shelf, buck converter in the pocket</figcaption></figure>
+        <figure><img src="img/render-rover.jpg" alt="Render of the rover with the guarded frame" loading="lazy"><figcaption>The whole rover with the roof on</figcaption></figure>
+      </div>
     </article>
 
   </div>
 </div></section>
 
 <section id="model"><div class="wrap">
-  <h2><small>3D model</small>The frame on the rover</h2>
+  <h2><small>3D model</small>The frame and roof on the rover</h2>
   <p class="lead">Drag to spin, scroll or pinch to zoom. Everything was designed in code with CadQuery and printed in
     black PLA on a Bambu Lab P2S.</p>
   <div class="tabs" id="tabs">
@@ -320,15 +326,6 @@
   <p class="hint">Full list with reasons and links: <a href="https://github.com/blazf/mars-rover/blob/main/docs/bom.md">bill of materials</a>.</p>
 </div></section>
 
-<section id="next"><div class="wrap">
-  <h2><small>What's next</small>Coming up</h2>
-  <div class="phases">
-    <div class="phase"><h3>🛡️ Print the guard</h3><p>Fit the top guard and the new buck converter, then drive it over something bumpy.</p></div>
-    <div class="phase"><h3>🔋 Battery gauge</h3><p>Let the Pico measure the battery and slow down before the alarm goes off.</p></div>
-    <div class="phase"><h3>🦾 Robot arm</h3><p>Our next project: an arm with servos, driven by the same Xbox controller.</p></div>
-    <div class="phase"><h3>🚚 The truck returns</h3><p>Print the truck as a shell over the frame once we have more colours.</p></div>
-  </div>
-</div></section>
 </main>
 
 <footer><div class="wrap">
